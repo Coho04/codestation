@@ -10,6 +10,11 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    # TypeScript 7 erst, wenn typescript-eslint es unterstuetzt
+    # (Peer typescript <6.1, Stand 2026-12-09, 8.75.0). Danach diese Ausnahme wieder entfernen.
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     # Angular-Pakete muessen dieselbe Version haben, einzeln gebumpt bricht die App
     groups:
       angular:
